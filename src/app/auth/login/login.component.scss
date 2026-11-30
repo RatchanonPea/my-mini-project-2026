@@ -1,28 +1,32 @@
 // the same colours as the pages behind the sign-in, in both themes
 :host {
   display: block;
-  --lg-page: #fff7ed;
+  --lg-page: #f8f9fa;
   --lg-card: #ffffff;
-  --lg-text: #3b1a0a;
-  --lg-muted: #6b4a3a;
-  --lg-line: #f2d6bf;
+  --lg-panel: #fff7ed; // the side menu's cream
+  --lg-panel-text: #3b1a0a;
+  --lg-panel-muted: #6b4a3a;
+  --lg-text: #111827;
+  --lg-muted: #5c4a40;
+  --lg-line: #ead9cb;
   --lg-accent: #c2410c;
+  --lg-button: #c2410c;
   --lg-error-text: #991b1b;
   --lg-error-bg: #fee2e2;
   --lg-error-line: #fca5a5;
 }
 
-:host-context(html.dark-theme) .orb {
-  opacity: 0.16;
-}
-
 :host-context(html.dark-theme) {
   --lg-page: #17110e;
   --lg-card: #241a15;
+  --lg-panel: #3f1d0f; // the side menu's brown
+  --lg-panel-text: #f3e8e0;
+  --lg-panel-muted: #e7c9b6;
   --lg-text: #f3e8e0;
   --lg-muted: #cbbbaf;
   --lg-line: #4a2e20;
   --lg-accent: #fdba74;
+  --lg-button: #c2410c;
   --lg-error-text: #fecaca;
   --lg-error-bg: rgba(185, 28, 28, 0.25);
   --lg-error-line: rgba(252, 165, 165, 0.45);
@@ -38,45 +42,9 @@
   background: var(--lg-page);
 }
 
-/* ===== floating orbs ===== */
+// the page is as plain as the ones inside
 .orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  opacity: 0.4;
-  animation: float 14s ease-in-out infinite;
-}
-
-.orb-1 {
-  width: 380px;
-  height: 380px;
-  top: -120px;
-  left: -100px;
-  background: #fdba74;
-}
-
-.orb-2 {
-  width: 420px;
-  height: 420px;
-  bottom: -140px;
-  right: -120px;
-  background: #fda4af;
-  animation-delay: -5s;
-}
-
-.orb-3 {
-  width: 260px;
-  height: 260px;
-  top: 55%;
-  left: 55%;
-  background: #a7f3d0;
-  animation-delay: -9s;
-}
-
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(40px, -50px) scale(1.12); }
+  display: none;
 }
 
 /* ===== split shell ===== */
@@ -90,7 +58,7 @@
   overflow: hidden;
   border: 1px solid var(--lg-line);
   background: var(--lg-card);
-  box-shadow: 0 24px 60px rgba(124, 45, 18, 0.22);
+  box-shadow: 0 10px 30px rgba(20, 8, 3, 0.12);
   animation: card-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   transition: transform 0.6s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.5s ease, filter 0.5s ease;
 }
@@ -103,11 +71,8 @@
   align-items: flex-start;
   gap: 12px;
   padding: 44px 36px;
-  color: #fff;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(135deg, #b91c1c 0%, #ea580c 55%, #f97316 100%);
+  color: var(--lg-panel-text);
+  background: var(--lg-panel);
 }
 
 .hero-logo {
@@ -115,7 +80,7 @@
   height: 68px;
   border-radius: 18px;
   object-fit: cover;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 8px rgba(20, 8, 3, 0.18);
 }
 
 .hero-title {
@@ -128,7 +93,7 @@
 .hero-desc {
   margin: 0;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--lg-panel-muted);
 }
 
 .hero-chips {
@@ -147,8 +112,8 @@
   padding: 6px 12px 6px 8px;
   border-radius: 999px;
   font-size: 0.875rem;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--lg-panel-muted);
+  border: 1px solid color-mix(in srgb, var(--lg-panel-text) 18%, transparent);
 }
 
 .hero-chips mat-icon {
@@ -187,8 +152,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #b91c1c 0%, #ea580c 55%, #f97316 100%);
-  box-shadow: 0 0 0 6px rgba(234, 88, 12, 0.14), 0 8px 24px rgba(185, 28, 28, 0.3);
+  background: var(--lg-button);
 }
 
 .avatar mat-icon {
@@ -330,24 +294,20 @@
   padding: 13px;
   border: none;
   border-radius: 25px;
-  background: linear-gradient(90deg, #b91c1c, #c2410c 50%, #b91c1c);
-  background-size: 160% 100%;
+  background: var(--lg-button);
   color: #fff;
   font-weight: 700;
   letter-spacing: 2px;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(194, 65, 12, 0.35);
-  transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
+  transition: background-color 0.2s;
 }
 
 .login-btn:hover:not(:disabled) {
-  background-position: 100% 0;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(185, 28, 28, 0.45);
+  background: #9a3412;
 }
 
 .login-btn:active:not(:disabled) {
-  transform: translateY(0);
+  transform: scale(0.99);
 }
 
 .login-btn:disabled {
@@ -531,71 +491,5 @@
   .check-mark {
     animation-duration: 0.01s;
     animation-delay: 0s;
-  }
-}
-
-// ===== night: depth in layers. A warm room, a card lifted off it by light, fields sunk into the card =====
-:host-context(html.dark-theme) {
-  .login-page {
-    background:
-      radial-gradient(90% 55% at 50% 0%, rgba(249, 115, 22, 0.5), transparent 70%),
-      radial-gradient(80% 50% at 100% 100%, rgba(185, 28, 28, 0.55), transparent 70%),
-      radial-gradient(70% 45% at 0% 85%, rgba(234, 88, 12, 0.35), transparent 70%),
-      linear-gradient(165deg, #5a2a14 0%, #371a0d 48%, #240f0a 100%);
-  }
-
-  .orb {
-    opacity: 0.45;
-  }
-
-  .orb-1 { background: #f97316; }
-  .orb-2 { background: #dc2626; }
-  .orb-3 { background: #f59e0b; }
-
-  .shell {
-    border-color: rgba(253, 186, 116, 0.38);
-    // lit from within: warmth behind the sign-in, and again rising from under the button
-    background:
-      radial-gradient(75% 34% at 50% 40%, rgba(249, 115, 22, 0.42), transparent 72%),
-      radial-gradient(90% 30% at 100% 100%, rgba(220, 38, 38, 0.4), transparent 75%),
-      radial-gradient(70% 28% at 0% 78%, rgba(245, 158, 11, 0.22), transparent 75%),
-      linear-gradient(180deg, #6a3a24 0%, #4c2919 45%, #3a1d12 100%);
-    box-shadow:
-      0 28px 60px rgba(10, 3, 0, 0.65),
-      0 0 70px rgba(249, 115, 22, 0.28),
-      inset 0 1px 0 rgba(255, 237, 213, 0.18);
-  }
-
-  .hero {
-    box-shadow: 0 10px 24px rgba(20, 6, 0, 0.45);
-  }
-
-  .avatar {
-    box-shadow: 0 0 0 6px rgba(253, 186, 116, 0.18), 0 10px 28px rgba(249, 115, 22, 0.5);
-  }
-
-  .subtitle,
-  .help-text {
-    color: #e3cfc2;
-  }
-
-  ::ng-deep .login-container .mat-mdc-text-field-wrapper {
-    background: rgba(20, 8, 3, 0.38) !important;
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
-    border-radius: 12px;
-  }
-
-  ::ng-deep .login-container .mdc-notched-outline > * {
-    border-color: rgba(253, 186, 116, 0.35) !important;
-  }
-
-  ::ng-deep .login-container .mat-focused .mdc-notched-outline > * {
-    border-color: #fdba74 !important;
-  }
-
-  .login-btn {
-    background: linear-gradient(90deg, #c2410c, #ea580c 50%, #c2410c);
-    background-size: 160% 100%;
-    box-shadow: 0 10px 28px rgba(249, 115, 22, 0.55), inset 0 1px 0 rgba(255, 237, 213, 0.35);
   }
 }
