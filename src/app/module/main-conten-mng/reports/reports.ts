@@ -16,14 +16,14 @@ import { MatTableModule } from '@angular/material/table';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 
 import { ApiService, ReportGroupBy, SummaryTotals } from '../../../services/api';
-import { NetPeriod, netOf, withChickenCost } from '../../../common/profit';
+import { NetPeriod, netOf, withChickenCost, salesRingByPeriod } from '../../../common/profit';
 import { forkJoin } from 'rxjs';
 import { DialogErrorHtmlConfirm, toYmd } from '../../../common/helper';
 import { buildReportDoc } from '../../../common/print-docs';
 import { PrintService } from '../../../services/print';
 import { Pager } from '../../../shared/pager/pager';
 import { FilterFold } from '../../../shared/filter-fold/filter-fold';
-import { ReportChart, ReportChartSeries } from '../../../shared/report-chart/report-chart';
+import { ChartPie, ReportChart, ReportChartSeries } from '../../../shared/report-chart/report-chart';
 import { RowDrawer, RowDrawerData, money, openDrawer } from '../../../shared/row-drawer/row-drawer';
 import { MatDialog } from '@angular/material/dialog';
 import { formatNumber } from '@angular/common';
@@ -74,6 +74,7 @@ export class Reports implements OnInit {
   // sent the chart into an endless destroy/recreate loop that never got a frame to actually paint.
   chartLabels: string[] = [];
   chartSeries: ReportChartSeries[] = [];
+  chartPies: ChartPie[] = [];
 
   readonly pageSize = 10;
   pageIndex = 0;
@@ -189,6 +190,10 @@ export class Reports implements OnInit {
         this.pageIndex = 0;
         this.updatePage();
         this.updateChartData();
+        this.chartPies = this.periods.length
+          ? [salesRingByPeriod((range) => `ยอดขายแบ่งไปไหน (${range})`, this.rangeText, this.periods,
+              (p) => this.periodLabelFor(p.period, v.groupBy))]
+          : [];
         this.loading = false;
       },
       error: () => {
@@ -196,6 +201,7 @@ export class Reports implements OnInit {
         this.pagedPeriods = [];
         this.chartLabels = [];
         this.chartSeries = [];
+        this.chartPies = [];
         this.loading = false;
       },
     });

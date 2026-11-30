@@ -105,9 +105,9 @@
             <div class="trend-section">
               <div class="section-header">
                 <h5>แนวโน้ม{{ groupByLabel[groupBy] }}</h5>
-                <p>ชี้ที่จุด/แท่งเพื่อดูตัวเลขแต่ละช่วง</p>
+                <p>เลือกดูแบบวงกลม เส้น หรือแท่ง</p>
               </div>
-              <app-report-chart [labels]="chartLabels" [series]="chartSeries"></app-report-chart>
+              <app-report-chart [labels]="chartLabels" [series]="chartSeries" [pies]="chartPies"></app-report-chart>
             </div>
           }
 

@@ -15,9 +15,9 @@ import { FormsModule } from '@angular/forms';
 import { ApiService, InventorySummary, ReportGroupBy, ReportPeriod } from '../../../services/api';
 import { RouterLink } from '@angular/router';
 import { toYmd } from '../../../common/helper';
-import { netOf, withChickenCost } from '../../../common/profit';
+import { netOf, withChickenCost, salesRingByPeriod } from '../../../common/profit';
 import { forkJoin } from 'rxjs';
-import { ReportChart, ReportChartSeries } from '../../../shared/report-chart/report-chart';
+import { ChartPie, ReportChart, ReportChartSeries } from '../../../shared/report-chart/report-chart';
 import { RowDrawer, RowDrawerData, money, openDrawer } from '../../../shared/row-drawer/row-drawer';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
@@ -85,6 +85,16 @@ export class Dashboard implements OnInit, OnDestroy {
   displayedColumns: string[] = ['id', 'name', 'sold', 'revenue'];
   dataSource = new MatTableDataSource<DashboardTopProduct>([]);
 
+  /** the chart card's round view */
+  chartPies: ChartPie[] = [];
+  // the two rings arrive from two requests; each keeps its object so only a changed one is drawn again
+  private moneyRing: ChartPie | null = null;
+  private productRing: ChartPie | null = null;
+
+  private showRings(): void {
+    this.chartPies = [this.moneyRing, this.productRing].filter((ring): ring is ChartPie => !!ring);
+  }
+
   chartLabels: string[] = [];
   chartSeries: ReportChartSeries[] = [];
   // how many periods of trailing history the trend chart shows, per grouping
@@ -103,6 +113,18 @@ export class Dashboard implements OnInit, OnDestroy {
       [s.sales_total, s.chicken_cost, s.expense_total, netOf(s.profit, s.chicken_cost), s.sale_item_count, s.chicken_profit].forEach((amount, i) => this.countUp(i, amount));
       this.dataSource.data = s.top_products.map((t, i) => ({ id: i + 1, name: t.product_name, sold: t.sold, revenue: t.revenue }));
       this.periodLabel = this.formatPeriod(s.period.from, s.period.to);
+      const best = s.top_products.filter((t) => t.revenue > 0).slice(0, 5).map((t) => ({ label: t.product_name, value: Number(t.revenue) }));
+      // best sellers are only known for the picked period: with none sold there is no second ring
+      this.productRing = best.length
+        ? {
+            title: `รายได้จากสินค้าขายดี (${this.periodLabel})`,
+            palette: 'rank',
+            centerLabel: '5 อันดับแรก',
+            centerValue: best.reduce((sum, p) => sum + p.value, 0),
+            slices: best,
+          }
+        : null;
+      this.showRings();
     });
     this.loadTrend();
   }
@@ -126,6 +148,18 @@ export class Dashboard implements OnInit, OnDestroy {
         // chronological order, same as the Reports page's chart.
         const chronological = withChickenCost(this.withEmptyPeriods([...r.periods].reverse(), from, span), stock.unit_cost);
         this.chartLabels = chronological.map((p) => this.trendLabel(p.period));
+        // the money ring adds up the very periods the line and bars show, so all three views tell one story
+        const ends = [this.chartLabels[0], this.chartLabels[this.chartLabels.length - 1]];
+        const labels = this.chartLabels;
+        this.moneyRing = chronological.length
+          ? salesRingByPeriod(
+              (range) => `ยอดขายแบ่งไปไหน (${range})`,
+              ends[0] === ends[1] ? ends[0] : ends.join(' – '),
+              chronological,
+              (_, i) => labels[i],
+            )
+          : null;
+        this.showRings();
         this.chartSeries = [
           { label: 'ยอดขาย', data: chronological.map((p) => p.sales_total), color: '#16a34a' },
           { label: 'ต้นทุนไก่และค่าใช้จ่าย', data: chronological.map((p) => p.chicken_cost + p.expense_total), color: '#b91c1c' },
@@ -135,6 +169,8 @@ export class Dashboard implements OnInit, OnDestroy {
       error: () => {
         this.chartLabels = [];
         this.chartSeries = [];
+        this.moneyRing = null;
+        this.showRings();
       },
     });
   }
