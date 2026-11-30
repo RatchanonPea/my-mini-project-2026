@@ -82,8 +82,6 @@ export class Dashboard implements OnInit, OnDestroy {
   stats = STAT_DEFS.map((def) => ({ ...def, value: def.prefix + '0', amount: 0 }));
 
   private dialog = inject(MatDialog);
-  /** phones only: the supporting figures stay folded until asked for */
-  showMore = false;
   displayedColumns: string[] = ['id', 'name', 'sold', 'revenue'];
   dataSource = new MatTableDataSource<DashboardTopProduct>([]);
 

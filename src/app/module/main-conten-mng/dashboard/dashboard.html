@@ -56,11 +56,24 @@
 
     <mat-card class="money-panel">
       <h5>ผลประกอบการ {{ periodLabel }}</h5>
-      <div class="profit-hero" [class.is-loss]="stats[3].amount < 0">
-        <span class="orb-icon"><mat-icon aria-hidden="true">{{ stats[3].amount < 0 ? 'trending_down' : stats[3].icon }}</mat-icon></span>
-        <div>
-          <div class="tile-label">{{ stats[3].title }}</div>
-          <div class="hero-value">{{ stats[3].value }}</div>
+      <div class="profit-row">
+        <div class="profit-hero" [class.is-loss]="stats[3].amount < 0">
+          <span class="orb-icon"><mat-icon aria-hidden="true">{{ stats[3].amount < 0 ? 'trending_down' : stats[3].icon }}</mat-icon></span>
+          <div>
+            <div class="tile-label">{{ stats[3].title }}</div>
+            <div class="hero-value">{{ stats[3].value }}</div>
+            <div class="hero-note">ยอดขาย หักต้นทุนไก่ และค่าใช้จ่าย</div>
+          </div>
+        </div>
+
+        <!-- both profits stand in the open: they are what the owner opens this page for -->
+        <div class="profit-hero chicken-profit" [class.is-loss]="stats[5].amount < 0">
+          <span class="orb-icon"><mat-icon aria-hidden="true">{{ stats[5].icon }}</mat-icon></span>
+          <div>
+            <div class="tile-label">{{ stats[5].title }}</div>
+            <div class="hero-value">{{ stats[5].value }}</div>
+            <div class="hero-note">ยอดขายไก่ หักต้นทุนไก่ที่ขาย</div>
+          </div>
         </div>
       </div>
 
@@ -73,13 +86,8 @@
         }
       </dl>
 
-      <button mat-button class="m-more-stats" type="button" (click)="showMore = !showMore" [attr.aria-expanded]="showMore">
-        <mat-icon aria-hidden="true">{{ showMore ? 'expand_less' : 'expand_more' }}</mat-icon>
-        {{ showMore ? 'ซ่อนรายละเอียด' : 'ดูรายการขายและกำไรจากไก่' }}
-      </button>
-
-      <dl class="money-sub" [class.m-brief]="!showMore">
-        @for (stat of stats.slice(4); track stat.title) {
+      <dl class="money-sub">
+        @for (stat of stats.slice(4, 5); track stat.title) {
           <div>
             <dt><span class="orb-icon"><mat-icon aria-hidden="true">{{ stat.icon }}</mat-icon></span>{{ stat.title }}</dt>
             <dd>{{ stat.value }}</dd>

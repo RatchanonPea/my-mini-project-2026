@@ -436,6 +436,13 @@
   margin-top: 0.85rem;
   padding: 1.1rem 1.25rem;
 
+  &.chicken-profit {
+    --fill-a: var(--mint-a);
+    --fill-b: var(--mint-b);
+    --ink: var(--mint-ink);
+  }
+
+  &.chicken-profit.is-loss,
   &.is-loss {
     --fill-a: var(--rose-a);
     --fill-b: var(--rose-b);
@@ -504,7 +511,7 @@
 }
 
 .money-sub {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr); // one figure: the sale count
 
   > div:nth-child(1) { --fill-a: var(--lilac-a); --fill-b: var(--lilac-b); --ink: var(--lilac-ink); }
   > div:nth-child(2) { --fill-a: var(--sky-a); --fill-b: var(--sky-b); --ink: var(--sky-ink); }
@@ -531,6 +538,45 @@
     grid-template-columns: 1fr;
     gap: 0.5rem;
   }
+}
+
+// side by side wherever each can have 210px, one under the other on a phone
+.profit-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  column-gap: 0.75rem;
+}
+
+.money-panel {
+  container-type: inline-size; // the tiles answer to the card's own width, not the window's
+}
+
+// a wide card (computers): sales and the two things taken off it read across as one sum
+@container (min-width: 600px) {
+  .money-pair {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    > :first-child {
+      grid-column: auto;
+    }
+  }
+
+  .money-pair dd {
+    font-size: 1.5rem;
+  }
+
+  // the sale count is a footnote: one slim line
+  .money-sub > div {
+    min-height: 56px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 1.25rem;
+  }
+}
+
+.hero-note {
+  display: none; // the computer layout has the room for it
 }
 
 // one entrance when the page opens
