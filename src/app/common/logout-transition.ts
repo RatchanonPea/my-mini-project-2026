@@ -4,16 +4,16 @@ const FADE_MS = 500;
 
 const CSS = `
 .lo-overlay{position:fixed;inset:0;z-index:99999;display:flex;justify-content:center;align-items:center;color:#fff;
-  background:radial-gradient(circle at center,#2b0a3d,#14002b);opacity:0;animation:lo-in .45s ease forwards}
+  background:linear-gradient(135deg,#b91c1c 0%,#ea580c 55%,#f97316 100%);opacity:0;animation:lo-in .45s ease forwards}
 .lo-overlay.lo-out{animation:lo-out ${FADE_MS}ms ease forwards}
 .lo-box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
-.lo-icon{width:96px;height:96px;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 16px rgba(255,65,108,.55))}
-.lo-ring{fill:none;stroke:#ff6b8f;stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:0;transform-origin:center;
+.lo-icon{width:96px;height:96px;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 16px rgba(255,237,213,.55))}
+.lo-ring{fill:none;stroke:#ffedd5;stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:0;transform-origin:center;
   animation:lo-ring ${SHOW_MS}ms ease forwards}
 .lo-door{fill:none;stroke:#fff;stroke-width:3;animation:lo-pop .5s .2s ease both}
 .lo-arrow{fill:none;stroke:#fff;stroke-width:3;animation:lo-go ${SHOW_MS - 300}ms .3s ease-in forwards}
 .lo-title{margin-top:18px;font-size:22px;font-weight:700;animation:lo-rise .5s .25s ease both}
-.lo-sub{font-size:0.875rem;color:rgba(255,255,255,.65);animation:lo-rise .5s .4s ease both}
+.lo-sub{font-size:0.875rem;color:#fff;animation:lo-rise .5s .4s ease both}
 @keyframes lo-in{to{opacity:1}}
 @keyframes lo-out{from{opacity:1}to{opacity:0}}
 @keyframes lo-ring{to{stroke-dashoffset:151}}

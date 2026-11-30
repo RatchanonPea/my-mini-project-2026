@@ -1,6 +1,31 @@
-html, body {
-  margin: 0;
-  background: #120024;
+// the same colours as the pages behind the sign-in, in both themes
+:host {
+  display: block;
+  --lg-page: #fff7ed;
+  --lg-card: #ffffff;
+  --lg-text: #3b1a0a;
+  --lg-muted: #6b4a3a;
+  --lg-line: #f2d6bf;
+  --lg-accent: #c2410c;
+  --lg-error-text: #991b1b;
+  --lg-error-bg: #fee2e2;
+  --lg-error-line: #fca5a5;
+}
+
+:host-context(html.dark-theme) .orb {
+  opacity: 0.16;
+}
+
+:host-context(html.dark-theme) {
+  --lg-page: #17110e;
+  --lg-card: #241a15;
+  --lg-text: #f3e8e0;
+  --lg-muted: #cbbbaf;
+  --lg-line: #4a2e20;
+  --lg-accent: #fdba74;
+  --lg-error-text: #fecaca;
+  --lg-error-bg: rgba(185, 28, 28, 0.25);
+  --lg-error-line: rgba(252, 165, 165, 0.45);
 }
 
 .login-page {
@@ -10,7 +35,7 @@ html, body {
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(135deg, #14002b, #2b0a3d 50%, #14246b);
+  background: var(--lg-page);
 }
 
 /* ===== floating orbs ===== */
@@ -19,7 +44,7 @@ html, body {
   border-radius: 50%;
   filter: blur(80px);
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.4;
   animation: float 14s ease-in-out infinite;
 }
 
@@ -28,7 +53,7 @@ html, body {
   height: 380px;
   top: -120px;
   left: -100px;
-  background: #ff2d95;
+  background: #fdba74;
 }
 
 .orb-2 {
@@ -36,7 +61,7 @@ html, body {
   height: 420px;
   bottom: -140px;
   right: -120px;
-  background: #1f8bff;
+  background: #fda4af;
   animation-delay: -5s;
 }
 
@@ -45,7 +70,7 @@ html, body {
   height: 260px;
   top: 55%;
   left: 55%;
-  background: #8a3dff;
+  background: #a7f3d0;
   animation-delay: -9s;
 }
 
@@ -63,11 +88,9 @@ html, body {
   max-width: calc(100vw - 32px);
   border-radius: 28px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--lg-line);
+  background: var(--lg-card);
+  box-shadow: 0 24px 60px rgba(124, 45, 18, 0.22);
   animation: card-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   transition: transform 0.6s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.5s ease, filter 0.5s ease;
 }
@@ -84,7 +107,7 @@ html, body {
   background:
     linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(145deg, rgba(255, 65, 108, 0.55), rgba(58, 123, 213, 0.55));
+    linear-gradient(135deg, #b91c1c 0%, #ea580c 55%, #f97316 100%);
 }
 
 .hero-logo {
@@ -138,7 +161,7 @@ html, body {
   flex: 1 1 55%;
   padding: 44px 36px 32px;
   border-radius: 0;
-  color: #fff;
+  color: var(--lg-text);
   background: transparent;
   box-shadow: none;
 }
@@ -164,8 +187,8 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, rgba(255, 65, 108, 0.55), rgba(58, 123, 213, 0.55));
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.07), 0 8px 24px rgba(58, 123, 213, 0.4);
+  background: linear-gradient(135deg, #b91c1c 0%, #ea580c 55%, #f97316 100%);
+  box-shadow: 0 0 0 6px rgba(234, 88, 12, 0.14), 0 8px 24px rgba(185, 28, 28, 0.3);
 }
 
 .avatar mat-icon {
@@ -185,7 +208,7 @@ html, body {
 .subtitle {
   margin: 4px 0 22px;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--lg-muted);
 }
 
 .full-width {
@@ -198,29 +221,29 @@ html, body {
 }
 
 ::ng-deep input {
-  color: #fff !important;
+  color: var(--lg-text) !important;
 }
 
 ::ng-deep .mat-mdc-form-field mat-icon {
-  color: #fff !important;
+  color: var(--lg-accent) !important;
 }
 
 ::ng-deep .mat-mdc-form-field .mdc-floating-label {
-  color: rgba(255, 255, 255, 0.7) !important;
+  color: var(--lg-muted) !important;
 }
 
 ::ng-deep .mat-mdc-form-field .mat-mdc-icon-button mat-icon {
-  color: rgba(255, 255, 255, 0.8) !important;
+  color: var(--lg-muted) !important;
 }
 
 ::ng-deep .mat-mdc-form-field .mat-mdc-icon-button:hover mat-icon {
-  color: #fff !important;
+  color: var(--lg-text) !important;
 }
 
 .help-text {
   margin: 4px 0 0;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--lg-muted);
 }
 
 .options {
@@ -231,17 +254,8 @@ html, body {
   margin-top: 6px;
 }
 
-.options a {
-  color: #8fb4ff;
-  text-decoration: none;
-}
-
-.options a:hover {
-  text-decoration: underline;
-}
-
 ::ng-deep .mat-mdc-checkbox .mdc-label {
-  color: #fff !important;
+  color: var(--lg-text) !important;
 }
 
 ::ng-deep .mat-mdc-checkbox * {
@@ -249,12 +263,30 @@ html, body {
 }
 
 ::ng-deep .mat-mdc-checkbox .mdc-checkbox__native-control:not(:checked)~.mdc-checkbox__background {
-  border-color: rgba(255, 255, 255, 0.8) !important;
+  border-color: var(--lg-muted) !important;
   background-color: transparent !important;
 }
 
 ::ng-deep .mat-mdc-checkbox:hover .mdc-checkbox__background {
-  border-color: #5ea0dd !important;
+  border-color: var(--lg-accent) !important;
+}
+
+::ng-deep .mat-mdc-checkbox .mdc-checkbox__native-control:checked ~ .mdc-checkbox__background {
+  border-color: #c2410c !important;
+  background-color: #c2410c !important;
+}
+
+// outlines and focus in the shop's orange instead of the Material default
+::ng-deep .login-container .mdc-notched-outline > * {
+  border-color: var(--lg-line) !important;
+}
+
+::ng-deep .login-container .mat-focused .mdc-notched-outline > * {
+  border-color: var(--lg-accent) !important;
+}
+
+::ng-deep .login-container input {
+  caret-color: var(--lg-accent) !important;
 }
 
 ::ng-deep .mat-mdc-checkbox .mdc-checkbox__ripple {
@@ -269,9 +301,9 @@ html, body {
   padding: 8px 12px;
   border-radius: 10px;
   font-size: 0.875rem;
-  color: #ffd0d8;
-  background: rgba(255, 65, 108, 0.18);
-  border: 1px solid rgba(255, 65, 108, 0.4);
+  color: var(--lg-error-text);
+  background: var(--lg-error-bg);
+  border: 1px solid var(--lg-error-line);
   animation: shake 0.4s ease;
 }
 
@@ -298,20 +330,20 @@ html, body {
   padding: 13px;
   border: none;
   border-radius: 25px;
-  background: linear-gradient(90deg, #ff416c, #3a7bd5);
+  background: linear-gradient(90deg, #b91c1c, #c2410c 50%, #b91c1c);
   background-size: 160% 100%;
   color: #fff;
   font-weight: 700;
   letter-spacing: 2px;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(255, 65, 108, 0.35);
+  box-shadow: 0 8px 22px rgba(194, 65, 12, 0.35);
   transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
 }
 
 .login-btn:hover:not(:disabled) {
   background-position: 100% 0;
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(58, 123, 213, 0.45);
+  box-shadow: 0 12px 28px rgba(185, 28, 28, 0.45);
 }
 
 .login-btn:active:not(:disabled) {
@@ -345,7 +377,7 @@ html, body {
   justify-content: center;
   align-items: center;
   color: #fff;
-  background: radial-gradient(circle at center, rgba(20, 0, 43, 0.55), rgba(20, 0, 43, 0.92));
+  background: linear-gradient(135deg, #b91c1c 0%, #ea580c 55%, #f97316 100%);
   animation: fade-in 0.5s ease both;
 }
 
@@ -362,11 +394,11 @@ html, body {
   height: 104px;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 18px rgba(80, 220, 160, 0.6));
+  filter: drop-shadow(0 0 18px rgba(255, 237, 213, 0.65));
 }
 
 .check-ring {
-  stroke: #4ee3a0;
+  stroke: #ffedd5;
   stroke-width: 2.5;
   stroke-dasharray: 151;
   stroke-dashoffset: 151;
@@ -391,7 +423,7 @@ html, body {
   margin-top: 20px;
   font-size: 15px;
   letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.75);
+  color: #fff;
   animation: rise 0.6s 1s ease both;
 }
 
@@ -399,17 +431,15 @@ html, body {
   margin-top: 4px;
   font-size: 30px;
   font-weight: 700;
-  background: linear-gradient(90deg, #ff7aa2, #7fb2ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(124, 45, 18, 0.5);
   animation: rise 0.6s 1.15s ease both;
 }
 
 .enter-text {
   margin-top: 18px;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: #fff;
   animation: rise 0.6s 1.3s ease both;
 }
 
@@ -431,7 +461,7 @@ html, body {
   margin-top: 14px;
   border-radius: 4px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.3);
   animation: rise 0.6s 1.3s ease both;
 }
 
@@ -440,7 +470,7 @@ html, body {
   height: 100%;
   width: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #ff416c, #3a7bd5);
+  background: linear-gradient(90deg, #ffedd5, #ffffff);
   transform-origin: left;
   animation: fill linear forwards;
 }
@@ -501,5 +531,71 @@ html, body {
   .check-mark {
     animation-duration: 0.01s;
     animation-delay: 0s;
+  }
+}
+
+// ===== night: depth in layers. A warm room, a card lifted off it by light, fields sunk into the card =====
+:host-context(html.dark-theme) {
+  .login-page {
+    background:
+      radial-gradient(90% 55% at 50% 0%, rgba(249, 115, 22, 0.5), transparent 70%),
+      radial-gradient(80% 50% at 100% 100%, rgba(185, 28, 28, 0.55), transparent 70%),
+      radial-gradient(70% 45% at 0% 85%, rgba(234, 88, 12, 0.35), transparent 70%),
+      linear-gradient(165deg, #5a2a14 0%, #371a0d 48%, #240f0a 100%);
+  }
+
+  .orb {
+    opacity: 0.45;
+  }
+
+  .orb-1 { background: #f97316; }
+  .orb-2 { background: #dc2626; }
+  .orb-3 { background: #f59e0b; }
+
+  .shell {
+    border-color: rgba(253, 186, 116, 0.38);
+    // lit from within: warmth behind the sign-in, and again rising from under the button
+    background:
+      radial-gradient(75% 34% at 50% 40%, rgba(249, 115, 22, 0.42), transparent 72%),
+      radial-gradient(90% 30% at 100% 100%, rgba(220, 38, 38, 0.4), transparent 75%),
+      radial-gradient(70% 28% at 0% 78%, rgba(245, 158, 11, 0.22), transparent 75%),
+      linear-gradient(180deg, #6a3a24 0%, #4c2919 45%, #3a1d12 100%);
+    box-shadow:
+      0 28px 60px rgba(10, 3, 0, 0.65),
+      0 0 70px rgba(249, 115, 22, 0.28),
+      inset 0 1px 0 rgba(255, 237, 213, 0.18);
+  }
+
+  .hero {
+    box-shadow: 0 10px 24px rgba(20, 6, 0, 0.45);
+  }
+
+  .avatar {
+    box-shadow: 0 0 0 6px rgba(253, 186, 116, 0.18), 0 10px 28px rgba(249, 115, 22, 0.5);
+  }
+
+  .subtitle,
+  .help-text {
+    color: #e3cfc2;
+  }
+
+  ::ng-deep .login-container .mat-mdc-text-field-wrapper {
+    background: rgba(20, 8, 3, 0.38) !important;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+  }
+
+  ::ng-deep .login-container .mdc-notched-outline > * {
+    border-color: rgba(253, 186, 116, 0.35) !important;
+  }
+
+  ::ng-deep .login-container .mat-focused .mdc-notched-outline > * {
+    border-color: #fdba74 !important;
+  }
+
+  .login-btn {
+    background: linear-gradient(90deg, #c2410c, #ea580c 50%, #c2410c);
+    background-size: 160% 100%;
+    box-shadow: 0 10px 28px rgba(249, 115, 22, 0.55), inset 0 1px 0 rgba(255, 237, 213, 0.35);
   }
 }
