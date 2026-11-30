@@ -196,3 +196,100 @@ button.menu-link {
     display: none;
   }
 }
+
+// ===== light theme only: warm cream menu with its own list style. Dark mode stays as written above. =====
+:host-context(html:not(.dark-theme)) {
+  .sidebar {
+    background-color: #fff7ed;
+    color: #3b1a0a;
+    border-right: 1px solid #f2d6bf;
+  }
+
+  .sidebar-header {
+    border-bottom-color: #f2d6bf;
+
+    h5, i { color: #5b2e17; }
+  }
+
+  .menu-link {
+    color: #5b2e17;
+
+    &:hover { background-color: #ffe6d1; color: #3b1a0a; }
+    &.active { background-color: #c2410c; color: #fff; }
+  }
+
+  // an open group is a heading for its list: a light wash
+  button.menu-link[aria-expanded='true'] {
+    background-color: #fdebdc;
+    color: #3b1a0a;
+    font-weight: 600;
+  }
+
+  // a group's pages hang from a thread under its icon, in the same rounded shape as the links above
+  .submenu {
+    position: relative;
+    padding: 2px 0 6px;
+    background: transparent;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      bottom: 28px; // ends level with the middle of the last item
+      left: 29px;
+      width: 2px;
+      border-radius: 2px;
+      background: rgba(194, 65, 12, 0.32);
+    }
+
+    .submenu-item {
+      position: relative;
+
+      // the twig from the thread to each page
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 29px;
+        width: 11px;
+        height: 2px;
+        background: rgba(194, 65, 12, 0.32);
+      }
+
+      .submenu-link {
+        gap: 0.65rem;
+        min-height: 46px;
+        margin: 2px 8px 2px 44px;
+        padding: 0.45rem 0.75rem;
+        border-radius: 12px;
+        color: #5b2e17;
+
+        &:hover { background-color: #ffe6d1; color: #3b1a0a; }
+        &.active { background-color: #c2410c; color: #fff; font-weight: 600; }
+      }
+
+      .submenu-icon {
+        flex: none;
+        width: 20px;
+        margin-right: 0;
+      }
+    }
+  }
+}
+
+// the narrow rail shows icons only: no thread, no indent
+@media (min-width: 769px) and (max-width: 991px) {
+  :host-context(html:not(.dark-theme)) {
+    .submenu::before,
+    .submenu .submenu-item::before {
+      display: none;
+    }
+
+    .submenu .submenu-item .submenu-link {
+      justify-content: center;
+      min-height: 44px;
+      margin: 2px 6px;
+      padding: 0.5rem 0;
+    }
+  }
+}
