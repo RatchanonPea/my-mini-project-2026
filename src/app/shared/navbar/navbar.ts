@@ -8,6 +8,7 @@ import { Chicken } from '../chicken/chicken';
 import { AccountDetails } from '../account-details/account-details';
 import { ConfirmDialog, ShowToast } from '../../common/helper';
 import { playLogoutTransition } from '../../common/logout-transition';
+import { playLogoutSplash } from '../../common/logo-splash';
 import { ApiService, InventorySummary, NotificationItem } from '../../services/api';
 
 interface NavTarget {
@@ -291,7 +292,11 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
      ConfirmDialog('ยืนยันการออกจากระบบ',"คุณต้องการออกจากระบบใช่หรือไม่")
         .then(async emit => {
           if (emit) {
+            this.isDropdownOpen = false;
+            const removeLogo = await playLogoutSplash();
+            if (!removeLogo) return;
             const finish = await playLogoutTransition();
+            removeLogo();
             this.authService.logout();
             finish();
           }

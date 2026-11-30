@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
+import { playLogoSplash } from '../../common/logo-splash';
 
 const ENTER_DELAY_MS = 2600;
 const REMEMBERED_USER_KEY = 'rememberedUsername';
@@ -56,7 +57,7 @@ export class LoginComponent implements OnInit, OnDestroy {
         this.welcomeName = this.authService.getCurrentUser() ?? this.datalogin.username ?? '';
         this.isEntering = true;
         this.enterTimer = setTimeout(
-          () => this.router.navigate(['/main-conten-mng/dashboard']),
+          () => void playLogoSplash(this.welcomeName, () => this.router.navigate(['/main-conten-mng/dashboard'])),
           ENTER_DELAY_MS
         );
       } else {
