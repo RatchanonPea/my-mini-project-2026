@@ -1,7 +1,13 @@
 .sidebar {
   background-color: #3f1d0f;
   color: white;
+  // dvh = what is really visible: 100vh on a phone runs on under the browser's toolbar,
+  // which hid the last items of the menu with no way to scroll to them
   height: calc(100vh - 64px);
+  height: calc(100dvh - 64px);
+  box-sizing: border-box;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
   width: 250px;
   position: fixed;
   left: 0;

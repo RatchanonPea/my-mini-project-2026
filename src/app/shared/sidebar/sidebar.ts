@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, inject } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, Injector, afterNextRender, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { MenuService, MenuItem } from '../../services/menu';
@@ -18,6 +18,7 @@ export class Sidebar implements OnInit {
   /** a group was tapped while only icons show: its list needs the full-width menu */
   @Output() expandRequest = new EventEmitter<void>();
   private router = inject(Router);
+  private injector = inject(Injector);
   menuItems: MenuItem[] = [];
   currentUserRole: string | null = null;
 
@@ -59,7 +60,7 @@ export class Sidebar implements OnInit {
     // auto-collapses to icons only — the opened submenu is easy to miss since nothing scrolls
     // there on its own. Bring it into view once Angular has rendered the expanded <ul>.
     if (item.expanded && li) {
-      setTimeout(() => li.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 0);
+      afterNextRender(() => li.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), { injector: this.injector });
     }
   }
 }
