@@ -181,3 +181,12 @@ button.menu-link {
     }
   }
 }
+
+// the menu scrolls without a scrollbar strip, like the page beside it
+.sidebar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

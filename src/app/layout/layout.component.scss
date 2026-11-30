@@ -1,5 +1,7 @@
 :host {
-  display: block;
+  // keeps .main-content's top margin inside: leaking out, it pushed the whole page 64px past the screen
+  // and gave it a second scrollbar beside the content's own
+  display: flow-root;
   width: 100%;
 }
 
@@ -143,4 +145,49 @@
   inset: 64px 0 0 0;
   background: rgba(0, 0, 0, 0.5);
   z-index: 999;
+}
+
+// a long page name gives way to the clock instead of pushing it off the bar
+.content-header h4 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.content-header app-clock {
+  padding-left: 0.5rem;
+}
+
+// the two-storey clock sets the bar's height, so the bar gives up its own padding to stay slim
+.content-header.content-header {
+  padding-top: 0.5rem;
+  padding-bottom: 0.45rem;
+}
+
+// narrow phones: the full month name needs room, so the bar tightens and the page name is a size smaller
+@media (max-width: 420px) {
+  .content-header.content-header {
+    gap: 0.4rem;
+    padding-right: 0.6rem;
+    padding-left: 0.5rem;
+  }
+
+  .content-header h4 {
+    font-size: 1.05rem;
+  }
+
+  .content-header app-clock {
+    padding-left: 0;
+  }
+}
+
+// no scrollbar strip beside the page: wheel, touch and keys scroll as before
+.content-body {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

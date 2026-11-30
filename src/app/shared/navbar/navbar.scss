@@ -618,3 +618,11 @@
   .brand-subtitle { display: none; }
   .navbar-brand .brand-title { font-size: 1.05rem; }
 }
+
+// the user menu grew details: keep it on screen, and let it scroll on short (landscape) screens
+.user-panel {
+  width: 310px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 82px);
+  overflow-y: auto;
+}

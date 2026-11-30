@@ -5,6 +5,7 @@ import { AuthService } from '../../services/auth';
 import { Subscription } from 'rxjs';
 import { ThemeService } from '../../services/theme';
 import { Chicken } from '../chicken/chicken';
+import { AccountDetails } from '../account-details/account-details';
 import { ConfirmDialog, ShowToast } from '../../common/helper';
 import { playLogoutTransition } from '../../common/logout-transition';
 import { ApiService, InventorySummary, NotificationItem } from '../../services/api';
@@ -47,12 +48,13 @@ const DEFAULT_STYLE = { icon: 'fa-bell', bg: '#64748b' };
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, Chicken],
+  imports: [CommonModule, Chicken, AccountDetails],
   templateUrl: './navbar.html',
   styleUrls: ['./navbar.scss'],
 })
 export class Navbar implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('alertsWrap') alertsWrap?: ElementRef<HTMLElement>;
+  @ViewChild('userWrap') userWrap?: ElementRef<HTMLElement>;
 
   readonly brandTitle = 'Arre ไก่หมุน';
   readonly brandSubtitle = 'By อารี อิ่มสอาด';
@@ -196,16 +198,20 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
     return (ENTITY_LINK[item.entity] ?? (() => ({ path: '/main-conten-mng/dashboard' })))(item.entity_id);
   }
 
-  // Closes the notification panel when a press lands outside it, like Facebook. Capture phase on window so
+  // Closes the notification panel or user menu when a press lands outside it, like Facebook. Capture phase on window so
   // pages that stopPropagation() can't swallow it; the bell and panel live in .navbar-user, so toggling stays intact.
   private onOutsidePress = (event: Event): void => {
-    if (!this.isAlertsOpen) return;
     const path = event.composedPath();
-    const wrap = this.alertsWrap?.nativeElement;
-    if (wrap && path.includes(wrap)) return;
+    const outside = (wrap?: ElementRef<HTMLElement>) => !wrap || !path.includes(wrap.nativeElement);
+    const closeAlerts = this.isAlertsOpen && outside(this.alertsWrap);
+    const closeUser = this.isDropdownOpen && outside(this.userWrap);
+    if (!closeAlerts && !closeUser) return;
     this.zone.run(() => {
-      this.isAlertsOpen = false;
-      this.isAlertsMenuOpen = false;
+      if (closeAlerts) {
+        this.isAlertsOpen = false;
+        this.isAlertsMenuOpen = false;
+      }
+      if (closeUser) this.isDropdownOpen = false;
     });
   };
 

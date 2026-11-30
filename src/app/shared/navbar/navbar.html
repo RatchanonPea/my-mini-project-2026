@@ -58,23 +58,25 @@
         </div>
       </div>
 
-      <div class="navbar-user" *ngIf="currentUser">
+      <div class="navbar-user" *ngIf="currentUser" #userWrap>
         <button class="btn btn-user-toggle" type="button" (click)="toggleDropdown()" aria-label="เมนูผู้ใช้" aria-haspopup="true" [attr.aria-expanded]="isDropdownOpen">
           <span class="avatar-circle"><i class="fas fa-user" aria-hidden="true"></i></span>
           <!-- <span class="user-name">{{ currentUser }}</span> -->
           <i class="fas fa-chevron-down ms-2" aria-hidden="true"></i>
         </button>
 
-        <div class="dropdown-panel" [class.open]="isDropdownOpen" [attr.inert]="isDropdownOpen ? null : ''" role="region" aria-label="เมนูผู้ใช้">
+        <div class="dropdown-panel user-panel" [class.open]="isDropdownOpen" [attr.inert]="isDropdownOpen ? null : ''" role="region" aria-label="เมนูผู้ใช้">
           <div class="panel-header">
             <div class="panel-avatar">
               <span>{{ currentUser.charAt(0) }}</span>
             </div>
             <div>
               <div class="panel-name">{{ currentUser }}</div>
-              <div class="panel-role">Role: <span>{{ currentUserRole || '-' }}</span></div>
+              <div class="panel-role">สิทธิ์: <span>{{ currentUserRole || '-' }}</span></div>
             </div>
           </div>
+
+          <app-account-details [open]="isDropdownOpen" />
 
           <div class="panel-actions">
             <button class="btn btn-logout" (click)="logout()">

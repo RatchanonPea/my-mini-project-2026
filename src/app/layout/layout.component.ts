@@ -7,13 +7,14 @@ import { CommonModule } from '@angular/common';
 import { filter, startWith } from 'rxjs';
 import { Navbar } from '../shared/navbar/navbar';
 import { Sidebar } from '../shared/sidebar/sidebar';
+import { Clock } from '../shared/clock/clock';
 
 @Component({
   selector: 'app-layout',
   templateUrl: './layout.component.html',
   styleUrls: ['./layout.component.scss'],
   standalone: true,
-  imports: [RouterModule, CommonModule, MatProgressBarModule, Navbar, Sidebar]
+  imports: [RouterModule, CommonModule, MatProgressBarModule, Navbar, Sidebar, Clock]
 })
 export class LayoutComponent {
   protected readonly loading = inject(LoadingService);
