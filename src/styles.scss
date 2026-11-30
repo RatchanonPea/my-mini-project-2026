@@ -3372,6 +3372,35 @@ $m-moves: (
     background: #c2410c;
     color: #fff;
   }
+
+  // the PDF file button: a row of its own under the two, or the main button where print() cannot work
+  flex-wrap: wrap;
+
+  .pp-share {
+    flex: 1 0 100%;
+    background: #fff;
+    color: #9a3412;
+
+    &.is-main {
+      flex: 2.4;
+      background: #c2410c;
+      color: #fff;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  }
+}
+
+.print-preview-tip {
+  margin: 0;
+  padding: 0.55rem 0.9rem;
+  background: #fef3c7;
+  color: #7c2d12;
+  font-size: 0.9375rem;
+  text-align: center;
 }
 
 .print-preview-help {

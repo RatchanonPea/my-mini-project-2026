@@ -4,6 +4,8 @@ import { Branch, ShopOwner, ShopProfile } from './api';
 import { AuthService } from './auth';
 import { ShopService } from './shop';
 import { formatThaiId } from '../common/thai-id';
+import { runsAsApp } from '../common/install-prompt';
+import { canSharePdf, paperToPdf } from '../common/paper-pdf';
 
 
 export type PaperSize = 'a4' | 'a4-landscape';
@@ -169,9 +171,50 @@ export class PrintService {
     };
     window.addEventListener('beforeprint', onBeforePrint);
 
+    // phones also get the paper as a PDF file to hand to the share sheet. In an iPhone's home-screen app
+    // print() does nothing, so there the file button takes the print button's place.
+    const share = canSharePdf() ? el('button', 'pp-share', 'กำลังเตรียมไฟล์ PDF…') : null;
+    let file: File | null = null;
+    if (share) {
+      share.type = 'button';
+      share.disabled = true;
+      const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+      if (apple && runsAsApp()) {
+        go.remove();
+        share.classList.add('is-main');
+        overlay.insertBefore(el('p', 'print-preview-tip', 'กดปุ่มสีส้ม แล้วเลือก "พิมพ์" หรือ "บันทึกไปยังไฟล์"'), bar);
+      }
+      bar.append(share);
+      // with the file button on screen, a print() that did nothing has a one-tap way out
+      help.textContent = 'หน้าพิมพ์ไม่ขึ้น ให้กดปุ่ม "ส่งไฟล์ PDF / พิมพ์ผ่านหน้าแชร์" ด้านล่าง แล้วเลือก "พิมพ์"';
+      // the file is made ahead of the tap: the share sheet only opens straight from a tap
+      share.addEventListener('click', () => {
+        if (!file) return;
+        navigator.share({ files: [file] }).catch((error: Error) => {
+          if (error.name === 'AbortError') return; // closed the sheet without choosing
+          help.textContent = 'เปิดหน้าแชร์ไม่ได้ ลองกดอีกครั้ง';
+          help.hidden = false;
+        });
+      });
+    }
+    const prepareFile = async () => {
+      if (!share) return;
+      try {
+        file = await paperToPdf(frame, doc.paper ?? 'a4', doc.title);
+        share.textContent = share.classList.contains('is-main') ? 'พิมพ์ / บันทึก PDF' : 'ส่งไฟล์ PDF / พิมพ์ผ่านหน้าแชร์';
+        share.disabled = false;
+      } catch (error) {
+        console.error('PDF failed', error);
+        share.textContent = 'สร้างไฟล์ PDF ไม่สำเร็จ ปิดแล้วลองใหม่';
+      }
+    };
+
     frame.onload = () => {
       fit();
-      void frame.contentDocument?.fonts?.ready.then(fit);
+      void (frame.contentDocument?.fonts?.ready ?? Promise.resolve()).then(() => {
+        fit();
+        return prepareFile();
+      });
     };
     go.addEventListener('click', () => {
       // nothing may be awaited before print(): the phone only opens its print sheet for the tap itself
