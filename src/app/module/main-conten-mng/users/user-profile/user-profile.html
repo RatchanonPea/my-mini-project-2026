@@ -38,77 +38,93 @@
         </mat-card-header>
         <mat-card-content>
           <form [formGroup]="form" (ngSubmit)="save()">
-            <div class="form-grid">
-              <mat-form-field appearance="outline">
-                <mat-label>Username</mat-label>
-                <input matInput formControlName="username" maxlength="100" autocomplete="off" />
-                <app-clear-button matSuffix />
-                <mat-hint align="end" appCharCount />
-                <mat-error>กรุณากรอก Username</mat-error>
-              </mat-form-field>
+            <fieldset class="form-section">
+              <legend>บัญชีเข้าใช้งาน</legend>
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Username</mat-label>
+                  <input matInput formControlName="username" maxlength="100" autocomplete="off" />
+                  <app-clear-button matSuffix />
+                  <mat-hint align="end" appCharCount />
+                  <mat-error>กรุณากรอก Username</mat-error>
+                </mat-form-field>
 
-              <mat-form-field appearance="outline">
-                <mat-label>Password {{ isNew ? '' : '(เว้นว่างถ้าไม่เปลี่ยน)' }}</mat-label>
-                <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" maxlength="100" autocomplete="new-password" />
-                <mat-hint align="end" appCharCount />
-                <mat-icon matSuffix class="eye-icon" (click)="hidePassword = !hidePassword">
-                  {{ hidePassword ? 'visibility_off' : 'visibility' }}
-                </mat-icon>
-                @if (isPasswordRequired && form.controls.password.touched && !form.controls.password.value) {
-                  <mat-error>กรุณากรอกรหัสผ่าน</mat-error>
-                }
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>ชื่อ</mat-label>
-                <input matInput formControlName="firstName" maxlength="100" />
-                <app-clear-button matSuffix />
-                <mat-hint align="end" appCharCount />
-                <mat-error>กรุณากรอกชื่อ</mat-error>
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>นามสกุล</mat-label>
-                <input matInput formControlName="lastName" maxlength="100" />
-                <app-clear-button matSuffix />
-                <mat-hint align="end" appCharCount />
-                <mat-error>กรุณากรอกนามสกุล</mat-error>
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>อีเมล</mat-label>
-                <input matInput type="email" formControlName="email" maxlength="150" />
-                <app-clear-button matSuffix />
-                <mat-hint align="end" appCharCount />
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>เบอร์โทร</mat-label>
-                <input matInput formControlName="phone" maxlength="30" />
-                <app-clear-button matSuffix />
-                <mat-hint align="end" appCharCount />
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>เลขบัตรประชาชน</mat-label>
-                <input matInput appThaiId formControlName="national_id" inputmode="numeric" placeholder="X-XXXX-XXXXX-XX-X" autocomplete="off" />
-                <app-clear-button matSuffix />
-                <mat-hint>ใช้ในสัญญา กรอกเฉพาะเจ้าของร้าน/ผู้ลงนาม</mat-hint>
-                <mat-error>{{ form.controls.national_id.hasError('thaiIdChecksum') ? 'เลขบัตรประชาชนไม่ถูกต้อง (ตรวจสอบเลขอีกครั้ง)' : 'ต้องเป็นตัวเลข 13 หลัก' }}</mat-error>
-              </mat-form-field>
-
-              <app-address-field class="wide" formControlName="address" label="ที่อยู่ (ตามบัตรประชาชน/ที่ใช้ในสัญญา)" />
-
-              <mat-form-field appearance="outline">
-                <mat-label>สิทธิ์การใช้งาน (Role)</mat-label>
-                <mat-select formControlName="role_id">
-                  @for (r of roles; track r.role_id) {
-                    <mat-option [value]="r.role_id">{{ r.role_name }}</mat-option>
+                <mat-form-field appearance="outline">
+                  <mat-label>{{ isNew ? 'รหัสผ่าน' : 'รหัสผ่านใหม่' }}</mat-label>
+                  <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" maxlength="100" autocomplete="new-password" />
+                  @if (!isNew) {
+                    <mat-hint>เว้นว่างถ้าไม่เปลี่ยน</mat-hint>
                   }
-                </mat-select>
-                <mat-error>กรุณาเลือกสิทธิ์การใช้งาน</mat-error>
-              </mat-form-field>
-            </div>
+                  <mat-hint align="end" appCharCount />
+                  <mat-icon matSuffix class="eye-icon" (click)="hidePassword = !hidePassword">
+                    {{ hidePassword ? 'visibility_off' : 'visibility' }}
+                  </mat-icon>
+                  @if (isPasswordRequired && form.controls.password.touched && !form.controls.password.value) {
+                    <mat-error>กรุณากรอกรหัสผ่าน</mat-error>
+                  }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>สิทธิ์การใช้งาน (Role)</mat-label>
+                  <mat-select formControlName="role_id">
+                    @for (r of roles; track r.role_id) {
+                      <mat-option [value]="r.role_id">{{ r.role_name }}</mat-option>
+                    }
+                  </mat-select>
+                  <mat-error>กรุณาเลือกสิทธิ์การใช้งาน</mat-error>
+                </mat-form-field>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend>ข้อมูลส่วนตัว</legend>
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>ชื่อ</mat-label>
+                  <input matInput formControlName="firstName" maxlength="100" />
+                  <app-clear-button matSuffix />
+                  <mat-hint align="end" appCharCount />
+                  <mat-error>กรุณากรอกชื่อ</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>นามสกุล</mat-label>
+                  <input matInput formControlName="lastName" maxlength="100" />
+                  <app-clear-button matSuffix />
+                  <mat-hint align="end" appCharCount />
+                  <mat-error>กรุณากรอกนามสกุล</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>อีเมล</mat-label>
+                  <input matInput type="email" formControlName="email" maxlength="150" />
+                  <app-clear-button matSuffix />
+                  <mat-hint align="end" appCharCount />
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>เบอร์โทร</mat-label>
+                  <input matInput formControlName="phone" maxlength="30" />
+                  <app-clear-button matSuffix />
+                  <mat-hint align="end" appCharCount />
+                </mat-form-field>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend>ข้อมูลสำหรับสัญญา</legend>
+              <div class="form-grid">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="wide">
+                  <mat-label>เลขบัตรประชาชน</mat-label>
+                  <input matInput appThaiId formControlName="national_id" inputmode="numeric" placeholder="X-XXXX-XXXXX-XX-X" autocomplete="off" />
+                  <app-clear-button matSuffix />
+                  <mat-hint>ใช้ในสัญญา กรอกเฉพาะเจ้าของร้าน/ผู้ลงนาม</mat-hint>
+                  <mat-error>{{ form.controls.national_id.hasError('thaiIdChecksum') ? 'เลขบัตรประชาชนไม่ถูกต้อง (ตรวจสอบเลขอีกครั้ง)' : 'ต้องเป็นตัวเลข 13 หลัก' }}</mat-error>
+                </mat-form-field>
+
+                <app-address-field class="wide" formControlName="address" label="ที่อยู่ (ตามบัตรประชาชน/ที่ใช้ในสัญญา)" />
+              </div>
+            </fieldset>
 
             <div class="form-actions">
               <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || saving">
